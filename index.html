@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Timer Neon com Contador</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        :root { --neon-blue: #00f3ff; }
+        body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: radial-gradient(circle, #001f3f, #000000); color: white; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
+        .content { text-align: center; position: relative; }
+        
+        /* Container do relógio para alinhar o número */
+        .timer-container { position: relative; display: inline-flex; justify-content: center; align-items: center; }
+        
+        /* O número centralizado */
+        #contador-num { 
+            position: absolute; font-size: 3rem; font-weight: bold; 
+            text-shadow: 0 0 10px var(--neon-blue); color: white;
+        }
+
+        .timer-svg { width: 200px; height: 200px; transform: rotate(-90deg); }
+        circle { fill: none; stroke-width: 10; stroke: var(--neon-blue); filter: drop-shadow(0 0 8px var(--neon-blue)); }
+
+        button { background: transparent; border: 2px solid var(--neon-blue); color: var(--neon-blue); padding: 15px 40px; font-size: 1.5rem; cursor: pointer; border-radius: 50px; text-shadow: 0 0 5px var(--neon-blue); box-shadow: 0 0 15px rgba(0, 243, 255, 0.3); transition: 0.3s; }
+        button:hover { background: var(--neon-blue); color: black; }
+        .result { font-size: 5rem; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div id="app" class="content">
+    <h1 id="title">Fofolétis<br> clique aqui</h1>
+    <div id="game-area">
+        <button id="start-btn" onclick="startTimer()">INICIAR</button>
+    </div>
+</div>
+
+<script>
+    let timer;
+    let tempoRestante = 15;
+    const gameArea = document.getElementById('game-area');
+
+    function startTimer() {
+        gameArea.innerHTML = `
+            <div class="timer-container">
+                <div id="contador-num">15</div>
+                <svg class="timer-svg">
+                    <circle id="circle" cx="100" cy="100" r="90" stroke-dasharray="565" stroke-dashoffset="565"></circle>
+                </svg>
+            </div>
+            <br><br>
+            <button onclick="win()">CLIQUE AQUI!</button>
+        `;
+
+        const display = document.getElementById('contador-num');
+        
+        // Animação do círculo
+        anime({
+            targets: '#circle',
+            strokeDashoffset: 0,
+            duration: 15000,
+            easing: 'linear'
+        });
+
+        // Lógica do contador numérico
+        const interval = setInterval(() => {
+            tempoRestante--;
+            display.innerText = tempoRestante;
+            if (tempoRestante <= 0) clearInterval(interval);
+        }, 1000);
+
+        timer = setTimeout(() => {
+            if(document.body.contains(document.getElementById('circle'))) lose();
+        }, 15000);
+    }
+
+    function win() {
+        clearTimeout(timer);
+        gameArea.innerHTML = '<div class="result">🐼❤️</div>';
+    }
+
+    function lose() {
+        gameArea.innerHTML = '<div class="result">🤪</div>';
+    }
+</script>
+
+</body>
+</html>
